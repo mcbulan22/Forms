@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAAP-SEAS Course Evaluation For Faculty: Self-paced Mastercy course for COLREGS</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+/* ── SCREEN STYLES ─────────────────────────────────────────────────────────── */
+:root {
+  --navy:      #0d1b2e;
+  --gold:      #b8922a;
+  --gold-lt:   #d4aa4a;
+  --gold-bg:   #fdf8ee;
+  --cream:     #f7f3eb;
+  --rule:      #d8d0be;
+  --text:      #1a1a1a;
+  --mid:       #444;
+  --light:     #777;
+  --white:     #fff;
+  --active:    #0d1b2e;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'EB Garamond', serif;
+  background: #ede8de;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0 0 4rem;
+}
+
+/* Top bar */
+.topbar {
+  background: var(--navy);
+  padding: 0.7rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--gold);
+}
+.topbar-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.topbar-right {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+
+/* Page container */
+.page {
+  max-width: 820px;
+  margin: 2.5rem auto;
+  background: var(--white);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.15);
+  border-top: 4px solid var(--gold);
+}
+
+/* Document header */
+.doc-header {
+  padding: 2.2rem 2.5rem 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
+}
+.doc-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 0.2rem;
+}
+.doc-header .subtitle {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.gold-rule { width: 100%; height: 1px; background: var(--gold); margin: 1rem 0; opacity: 0.5; }
+
+/* Respondent fields */
+.respondent-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem 1.5rem;
+  margin: 1rem 0;
+}
+.resp-field { display: flex; flex-direction: column; gap: 0.2rem; }
+.resp-field label {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--light);
+}
+.resp-field input[type="text"] {
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text);
+  border: none;
+  border-bottom: 1.5px solid var(--rule);
+  padding: 0.3rem 0.1rem;
+  background: transparent;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.resp-field input[type="text"]:focus { border-bottom-color: var(--gold); }
+
+/* Instructions box */
+.instructions {
+  background: var(--gold-bg);
+  border: 1px solid rgba(184,146,42,0.35);
+  border-left: 3px solid var(--gold);
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--mid);
+}
+.instructions strong { color: var(--navy); font-weight: 600; }
+
+/* Section */
+.section { padding: 1.8rem 2.5rem; border-bottom: 1px solid var(--rule); }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+.section-pill {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.section-note {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.78rem;
+  color: var(--light);
+  margin-bottom: 1rem;
+  font-style: italic;
+  margin-left: 0.05rem;
+}
+.section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 0.6rem 0 1.1rem; opacity: 0.6; }
+
+/* Likert table */
+.likert-table { width: 100%; border-collapse: collapse; }
+
+.likert-header-row th {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--light);
+  text-align: center;
+  padding: 0.3rem 0.2rem 0.6rem;
+  width: 9%;
+  line-height: 1.3;
+}
+.likert-header-row th.q-col { width: 55%; text-align: left; padding-left: 0; color: transparent; }
+
+.likert-row td {
+  padding: 0.7rem 0.2rem;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+.likert-row:last-child td { border-bottom: none; }
+.likert-row:hover { background: #fafaf7; }
+
+.q-cell { text-align: left; padding-left: 0 !important; }
+.q-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--gold);
+  font-weight: 500;
+  margin-right: 0.4rem;
+}
+.q-label { font-size: 0.975rem; line-height: 1.4; }
+
+/* Radio bubble cells */
+.bubble-cell { text-align: center; }
+.bubble-cell label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.bubble-cell input[type="radio"] { display: none; }
+.bubble {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--light);
+  transition: all 0.15s;
+  user-select: none;
+}
+.bubble-cell input[type="radio"]:checked + .bubble {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(13,27,46,0.25);
+}
+.bubble-cell label:hover .bubble {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Multiple choice horizontal */
+.mc-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0 1rem;
+}
+.mc-option { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+.mc-option input[type="radio"] { display: none; }
+.mc-box {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--rule);
+  flex-shrink: 0;
+  transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.mc-option input[type="radio"]:checked + .mc-box {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.mc-option input[type="radio"]:checked + .mc-box::after {
+  content: '';
+  width: 6px; height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+.mc-option:hover .mc-box { border-color: var(--gold); }
+.mc-option span {
+  font-size: 0.95rem;
+  color: var(--mid);
+  white-space: nowrap;
+}
+
+/* Essay fields */
+.essay-q { margin-bottom: 1.3rem; }
+.essay-q .q-label-block {
+  font-size: 0.975rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+.essay-q textarea {
+  width: 100%;
+  min-height: 90px;
+  font-family: 'EB Garamond', serif;
+  font-size: 1rem;
+  color: var(--text);
+  border: none;
+  border-bottom: 1.5px solid var(--rule);
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    var(--rule) 27px,
+    var(--rule) 28px
+  );
+  background-attachment: local;
+  resize: vertical;
+  outline: none;
+  padding: 0 0.2rem;
+  line-height: 28px;
+  transition: border-bottom-color 0.2s;
+}
+.essay-q textarea:focus { border-bottom-color: var(--gold); }
+
+/* Progress bar */
+.progress-wrap {
+  padding: 0 2.5rem;
+  margin: 1rem 0 0;
+}
+.progress-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+}
+.progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+
+/* Action bar */
+.action-bar {
+  padding: 1.5rem 2.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--cream);
+  border-top: 1px solid var(--rule);
+}
+.btn {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.6rem;
+  border-radius: 2px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--light);
+  border: 1px solid var(--rule);
+}
+.btn-secondary:hover { border-color: var(--mid); color: var(--mid); }
+.btn-primary {
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid var(--navy);
+}
+.btn-primary:hover { background: #162840; box-shadow: 0 4px 16px rgba(13,27,46,0.25); }
+.btn-gold {
+  background: var(--gold);
+  color: var(--white);
+  border: 1px solid var(--gold);
+}
+.btn-gold:hover { background: #a07820; box-shadow: 0 4px 16px rgba(184,146,42,0.35); }
+
+/* Completion note */
+.completion-msg {
+  display: none;
+  text-align: center;
+  padding: 1rem 2.5rem;
+  background: #f0faf0;
+  border-top: 1px solid #c3e6cb;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.82rem;
+  color: #2d6a4f;
+}
+
+/* ── PRINT / PDF STYLES ────────────────────────────────────────────────────── */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body { background: white; padding: 0; }
+  .topbar, .action-bar, .progress-wrap, .completion-msg { display: none !important; }
+  .page { max-width: 100%; margin: 0; box-shadow: none; border-top: none; }
+
+  .doc-header { padding: 1rem 1.5rem 0.8rem; }
+  .section { padding: 1rem 1.5rem; }
+
+  /* Print header on each page */
+  .print-header {
+    display: flex !important;
+    background: var(--navy);
+    color: white;
+    padding: 0.35rem 1.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2.5pt solid var(--gold);
+    position: running(header);
+  }
+
+  @page {
+    margin: 0.7in 0.75in 0.65in;
+    @top-center { content: element(header); }
+  }
+
+  /* Textarea → lined area for writing */
+  textarea {
+    border: none !important;
+    background: none !important;
+    resize: none !important;
+    overflow: hidden !important;
+    min-height: 0 !important;
+  }
+
+  /* Show written content or ruled lines */
+  .essay-lines {
+    display: block !important;
+  }
+
+  /* Keep sections from splitting awkwardly */
+  .section { page-break-inside: avoid; }
+  .likert-row { page-break-inside: avoid; }
+  .essay-q { page-break-inside: avoid; }
+
+  /* Bubbles print nicely */
+  .bubble {
+    border: 1.5pt solid #999 !important;
+    print-color-adjust: exact;
+  }
+  .bubble-cell input[type="radio"]:checked + .bubble {
+    background: var(--navy) !important;
+    color: white !important;
+  }
+  .mc-box {
+    border: 1.5pt solid #999 !important;
+    print-color-adjust: exact;
+  }
+}
+
+/* Print header (hidden on screen) */
+.print-header {
+  display: none;
+  background: var(--navy);
+  color: white;
+  padding: 0.4rem 1.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--gold);
+}
+</style>
+</head>
+<body>
+
+<!-- Screen toolbar -->
+<div class="topbar">
+  <span class="topbar-title">COLREGS Course &mdash; Faculty Evaluation Instrument</span>
+  <span class="topbar-right">Instructional Design Quality Assessment</span>
+</div>
+
+<div class="page">
+
+  <!-- Print-only running header -->
+  <div class="print-header">
+    <span>COLREGS Course &mdash; Faculty Evaluation Instrument</span>
+    <span>Center for Competency Assessment</span>
+  </div>
+
+  <!-- Document header -->
+  <div class="doc-header">
+    <h1>Faculty Course Evaluation</h1>
+    <div class="subtitle">International Regulations for Preventing Collisions at Sea (COLREGS)</div>
+    <div class="gold-rule"></div>
+
+    <div class="respondent-grid">
+      <div class="resp-field">
+        <label>Evaluator Name</label>
+        <input type="text" id="r-name" placeholder="Full name">
+      </div>
+      <div class="resp-field">
+        <label>Date</label>
+        <input type="text" id="r-date" placeholder="MM / DD / YYYY">
+      </div>
+      <div class="resp-field">
+        <label>Department / College</label>
+        <input type="text" id="r-inst" placeholder="Name of Department / College">
+      </div>
+      <div class="resp-field">
+        <label>Role / Rank</label>
+        <input type="text" id="r-role" placeholder="e.g. Instructor, Master Mariner">
+      </div>
+    </div>
+
+    <div class="instructions">
+      <strong>Instructions:</strong> This instrument gathers expert evaluation of the COLREGS self-paced course
+      from an instructional design and subject matter perspective. Respond to each item thoughtfully and
+      provide written elaboration where prompted. Your feedback directly informs course revision and adoption decisions.
+    </div>
+  </div>
+
+  <!-- Progress (screen only) -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Completion</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <!-- ══ SECTION A ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-pill">Section A</span>
+      <span class="section-title">Instructional Design Quality</span>
+    </div>
+    <div class="section-note">Rate each statement. &nbsp; 1 = Strongly Disagree &nbsp;&nbsp; 2 = Disagree &nbsp;&nbsp; 3 = Neutral &nbsp;&nbsp; 4 = Agree &nbsp;&nbsp; 5 = Strongly Agree</div>
+    <div class="section-divider"></div>
+
+    <table class="likert-table">
+      <thead>
+        <tr class="likert-header-row">
+          <th class="q-col"></th>
+          <th>Strongly<br>Disagree</th>
+          <th>Disagree</th>
+          <th>Neutral</th>
+          <th>Agree</th>
+          <th>Strongly<br>Agree</th>
+        </tr>
+      </thead>
+      <tbody id="likert-body"></tbody>
+    </table>
+  </div>
+
+  <!-- ══ SECTION B ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-pill">Section B</span>
+      <span class="section-title">Comparative Instructional Value</span>
+    </div>
+    <div class="section-note">Select one option, then provide a written analytical response.</div>
+    <div class="section-divider"></div>
+
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">B1.</span> Compared to your current teaching materials, this course is:</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="b1" value="much-better"><div class="mc-box"></div><span>Much better</span></label>
+        <label class="mc-option"><input type="radio" name="b1" value="better"><div class="mc-box"></div><span>Better</span></label>
+        <label class="mc-option"><input type="radio" name="b1" value="same"><div class="mc-box"></div><span>About the same</span></label>
+        <label class="mc-option"><input type="radio" name="b1" value="less"><div class="mc-box"></div><span>Less effective</span></label>
+        <label class="mc-option"><input type="radio" name="b1" value="much-less"><div class="mc-box"></div><span>Much less effective</span></label>
+      </div>
+    </div>
+
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">B2.</span> In what way is it better or weaker? Please provide an analytical assessment.</div>
+      <textarea name="b2" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+  </div>
+
+  <!-- ══ SECTION C ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-pill">Section C</span>
+      <span class="section-title">Pedagogical Strengths</span>
+    </div>
+    <div class="section-note">Open-response questions. Please be as specific as possible.</div>
+    <div class="section-divider"></div>
+
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">C1.</span> What is the strongest feature of this course?</div>
+      <textarea name="c1" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">C2.</span> Which Rule module is most effectively designed? Why?</div>
+      <textarea name="c2" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">C3.</span> Which interactive component adds the most instructional value?</div>
+      <textarea name="c3" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+  </div>
+
+  <!-- ══ SECTION D ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-pill">Section D</span>
+      <span class="section-title">Areas for Improvement</span>
+    </div>
+    <div class="section-note">Your expert critique is essential for course refinement. Please be specific.</div>
+    <div class="section-divider"></div>
+
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">D1.</span> Which modules need improvement?</div>
+      <textarea name="d1" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">D2.</span> What specific revisions would you recommend?</div>
+      <textarea name="d2" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">D3.</span> Are there areas where interpretation may need refinement?</div>
+      <textarea name="d3" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">D4.</span> Are there missing real-world applications that should be added?</div>
+      <textarea name="d4" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+  </div>
+
+  <!-- ══ SECTION E ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-head">
+      <span class="section-pill">Section E</span>
+      <span class="section-title">Adoption Recommendation</span>
+    </div>
+    <div class="section-divider"></div>
+
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">E1.</span> Would you recommend this course as:</div>
+      <div class="mc-options">
+        <label class="mc-option"><input type="radio" name="e1" value="required"><div class="mc-box"></div><span>Required supplemental material</span></label>
+        <label class="mc-option"><input type="radio" name="e1" value="optional"><div class="mc-box"></div><span>Optional supplemental material</span></label>
+        <label class="mc-option"><input type="radio" name="e1" value="primary"><div class="mc-box"></div><span>Primary teaching reference</span></label>
+        <label class="mc-option"><input type="radio" name="e1" value="not-rec"><div class="mc-box"></div><span>Not recommended at this time</span></label>
+      </div>
+    </div>
+
+    <div class="essay-q">
+      <div class="q-label-block"><span class="q-num">E2.</span> What conditions must be met before full adoption?</div>
+      <textarea name="e2" placeholder="Write your response here…" oninput="updateProgress()"></textarea>
+    </div>
+  </div>
+
+  <!-- Action bar -->
+  <div class="action-bar">
+    <button class="btn btn-secondary" onclick="clearForm()">Clear Form</button>
+    <button class="btn btn-primary" onclick="window.print()">&#128438; Save / Print as PDF</button>
+  </div>
+
+  <div class="completion-msg" id="completion-msg">
+    &#10003; Form complete — click <strong>Save / Print as PDF</strong> to export.
+  </div>
+
+</div><!-- .page -->
+
+<script>
+// ── LIKERT QUESTIONS ─────────────────────────────────────────────────────────
+var likertQs = [
+  ['A1',  'The course content is accurate and aligned with COLREGS.'],
+  ['A2',  'The rule summaries reflect correct interpretation.'],
+  ['A3',  'The materials support higher-order thinking (application, analysis).'],
+  ['A4',  'The interactive elements enhance conceptual understanding.'],
+  ['A5',  'The structure per Rule promotes mastery learning.'],
+  ['A6',  'The course can support blended or flipped classroom delivery.'],
+  ['A7',  'The course can function effectively as a stand-alone self-paced module.'],
+  ['A8',  'The materials reduce cognitive overload.'],
+  ['A9',  'The sequence of content is logically organized.'],
+  ['A10', 'The course promotes application rather than memorization only.'],
+];
+
+function buildLikert() {
+  var tbody = document.getElementById('likert-body');
+  var html = '';
+  likertQs.forEach(function(q) {
+    html += '<tr class="likert-row">';
+    html += '<td class="q-cell"><span class="q-num">' + q[0] + '.</span><span class="q-label">' + q[1] + '</span></td>';
+    for (var v = 1; v <= 5; v++) {
+      html += '<td class="bubble-cell">' +
+        '<label>' +
+        '<input type="radio" name="' + q[0].toLowerCase() + '" value="' + v + '" onchange="updateProgress()">' +
+        '<div class="bubble">' + v + '</div>' +
+        '</label></td>';
+    }
+    html += '</tr>';
+  });
+  tbody.innerHTML = html;
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────────────────────
+function updateProgress() {
+  var total = 0, done = 0;
+
+  // Likert A1-A10
+  likertQs.forEach(function(q) {
+    total++;
+    var checked = document.querySelector('input[name="' + q[0].toLowerCase() + '"]:checked');
+    if (checked) done++;
+  });
+
+  // B1 MC
+  total++;
+  if (document.querySelector('input[name="b1"]:checked')) done++;
+
+  // B2 essay
+  total++;
+  var b2 = document.querySelector('textarea[name="b2"]');
+  if (b2 && b2.value.trim().length > 5) done++;
+
+  // C1-C3
+  ['c1','c2','c3'].forEach(function(n) {
+    total++;
+    var el = document.querySelector('textarea[name="' + n + '"]');
+    if (el && el.value.trim().length > 5) done++;
+  });
+
+  // D1-D4
+  ['d1','d2','d3','d4'].forEach(function(n) {
+    total++;
+    var el = document.querySelector('textarea[name="' + n + '"]');
+    if (el && el.value.trim().length > 5) done++;
+  });
+
+  // E1 MC
+  total++;
+  if (document.querySelector('input[name="e1"]:checked')) done++;
+
+  // E2 essay
+  total++;
+  var e2 = document.querySelector('textarea[name="e2"]');
+  if (e2 && e2.value.trim().length > 5) done++;
+
+  var pct = Math.round((done / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+
+  var msg = document.getElementById('completion-msg');
+  if (pct === 100) { msg.style.display = 'block'; }
+  else { msg.style.display = 'none'; }
+}
+
+// ── AUTO-RESIZE TEXTAREAS ──────────────────────────────────────────────────
+document.addEventListener('input', function(e) {
+  if (e.target.tagName === 'TEXTAREA') {
+    e.target.style.height = 'auto';
+    e.target.style.height = (e.target.scrollHeight) + 'px';
+  }
+});
+
+// ── SET TODAY'S DATE ──────────────────────────────────────────────────────
+function setDate() {
+  var d = new Date();
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  var dd = String(d.getDate()).padStart(2,'0');
+  var yyyy = d.getFullYear();
+  var field = document.getElementById('r-date');
+  if (field && !field.value) field.placeholder = mm + ' / ' + dd + ' / ' + yyyy;
+}
+
+// ── CLEAR FORM ────────────────────────────────────────────────────────────
+function clearForm() {
+  if (!confirm('Clear all responses? This cannot be undone.')) return;
+  document.querySelectorAll('input[type="radio"]').forEach(function(r){ r.checked = false; });
+  document.querySelectorAll('textarea').forEach(function(t){ t.value = ''; t.style.height = ''; });
+  document.querySelectorAll('input[type="text"]').forEach(function(i){ i.value = ''; });
+  updateProgress();
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+buildLikert();
+setDate();
+updateProgress();
+</script>
+</body>
+</html>
