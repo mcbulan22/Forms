@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLREGs Rule 35 - Sound Signals in Restricted Visibility</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fog-gray: #1a1a2e;
+            --deep-sea: #0f172a;
+            --signal-amber: #f59e0b;
+            --marine-teal: #0d9488;
+            --alert-red: #dc2626;
+            --foam-white: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--deep-sea) 0%, var(--fog-gray) 100%);
+            color: var(--foam-white);
+            overflow: hidden;
+        }
+        
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        
+        /* Fog Animation */
+        .fog-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .fog-img {
+            position: absolute;
+            height: 100vh;
+            width: 300vw;
+            background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/img/fog1.png') repeat-x;
+            background-size: contain;
+            animation: fog 60s linear infinite;
+            opacity: 0.3;
+        }
+        
+        .fog-img-2 {
+            background: url('https://raw.githubusercontent.com/danielstuart14/CSS_FOG_ANIMATION/master/img/fog2.png') repeat-x;
+            background-size: contain;
+            animation: fog 40s linear infinite;
+            z-index: 1;
+            opacity: 0.2;
+        }
+        
+        @keyframes fog {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-200vw, 0, 0); }
+        }
+        
+        /* Slide Transitions */
+        .slide {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Sound Wave Animation */
+        .sound-wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 40px;
+        }
+        
+        .wave-bar {
+            width: 4px;
+            background: var(--signal-amber);
+            border-radius: 2px;
+            animation: wave 1s ease-in-out infinite;
+        }
+        
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; height: 60%; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 80%; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; height: 100%; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; height: 80%; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; height: 60%; }
+        
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); opacity: 0.5; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+        
+        /* Signal Patterns */
+        .signal-pattern {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .blast {
+            height: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .blast.prolonged {
+            width: 120px;
+            background: linear-gradient(90deg, var(--signal-amber), #fbbf24);
+            color: #000;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+        
+        .blast.short {
+            width: 40px;
+            background: linear-gradient(90deg, var(--marine-teal), #14b8a6);
+            color: #000;
+            box-shadow: 0 0 15px rgba(13, 148, 136, 0.4);
+        }
+        
+        .blast.interval {
+            width: 20px;
+            background: transparent;
+        }
+        
+        /* Navigation Dots */
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nav-dot:hover { background: rgba(255,255,255,0.4); }
+        .nav-dot.active {
+            background: var(--signal-amber);
+            border-color: var(--foam-white);
+            transform: scale(1.2);
+        }
+        
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Interactive Hover Effects */
+        .vessel-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .vessel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.2);
+            border-color: var(--signal-amber);
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            z-index: 50;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--signal-amber), var(--marine-teal));
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--signal-amber);
+        }
+        
+        /* Typography Effects */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+        
+        .rule-number {
+            font-size: 8rem;
+            opacity: 0.1;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 900;
+            pointer-events: none;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--deep-sea); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--signal-amber);
+            border-radius: 4px;
+        }
+        
+        /* Pulse Animation for Critical Info */
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(245, 158, 11, 0.3); }
+            50% { border-color: rgba(245, 158, 11, 0.8); }
+        }
+        
+        .critical-info {
+            animation: pulse-border 2s infinite;
+            border: 2px solid rgba(245, 158, 11, 0.3);
+        }
+        
+        /* Grid Background */
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen relative grid-bg">
+
+    <!-- Fog Animation Background -->
+    <div class="fog-container">
+        <div class="fog-img"></div>
+        <div class="fog-img-2"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 h-full flex flex-col">
+        
+        <!-- Header -->
+        <header class="flex justify-between items-center p-6 border-b border-white/10 bg-black/20 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-amber-500 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="orbitron text-xl font-bold tracking-wider text-amber-400">COLREGs</h1>
+                    <p class="text-xs text-gray-400">International Regulations for Preventing Collisions at Sea</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-xs text-gray-400">Current Section</p>
+                    <p class="orbitron text-amber-400 font-bold">Rule 35</p>
+                </div>
+                <div class="w-12 h-12 rounded-full border-2 border-amber-500/30 flex items-center justify-center">
+                    <span id="slide-counter" class="orbitron text-sm font-bold">1/13</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Slide Content Area -->
+        <main class="flex-1 relative overflow-hidden">
+            
+            <!-- Slide 1: Title -->
+            <div class="slide active h-full flex-col items-center justify-center p-12" data-slide="1">
+                <div class="rule-number orbitron">35</div>
+                <div class="text-center max-w-4xl z-10">
+                    <div class="sound-wave justify-center mb-8">
+                        <div class="wave-bar" style="height: 100%;"></div>
+                        <div class="wave-bar" style="height: 80%;"></div>
+                        <div class="wave-bar" style="height: 60%;"></div>
+                        <div class="wave-bar" style="height: 100%;"></div>
+                        <div class="wave-bar" style="height: 80%;"></div>
+                        <div class="wave-bar" style="height: 60%;"></div>
+                    </div>
+                    <h1 class="orbitron text-6xl md:text-8xl font-black mb-6 glow-text tracking-tight">
+                        RULE 35
+                    </h1>
+                    <h2 class="text-3xl md:text-4xl font-light mb-8 text-gray-300">
+                        Sound Signals in<br>
+                        <span class="text-amber-400 font-bold">Restricted Visibility</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+                        In or near an area of restricted visibility, whether by day or night, 
+                        the signals prescribed in this Rule shall be used as follows:
+                    </p>
+                    <div class="mt-12 flex gap-4 justify-center">
+                        <div class="glass-card px-6 py-3">
+                            <span class="text-amber-400 font-bold">Part D</span>
+                            <span class="text-gray-400 ml-2">Auditory Signals</span>
+                        </div>
+                        <div class="glass-card px-6 py-3">
+                            <span class="text-teal-400 font-bold">Annex III</span>
+                            <span class="text-gray-400 ml-2">Technical Details</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Overview Grid -->
+            <div class="slide h-full flex-col p-12 overflow-y-auto" data-slide="2">
+                <h2 class="orbitron text-4xl font-bold mb-8 text-center">Signal Categories Overview</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto w-full">
+                    
+                    <div class="glass-card vessel-card group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-lg">Power-Driven</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3">Making way or stopped</p>
+                        <div class="signal-pattern scale-75 origin-left">
+                            <div class="blast prolonged">—</div>
+                        </div>
+                        <span class="text-xs text-amber-400">Paragraphs (a) & (b)</span>
+                    </div>
+
+                    <div class="glass-card vessel-card group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-lg">Special Conditions</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3">NUC, RAM, CBD, Sailing, Fishing</p>
+                        <div class="signal-pattern scale-75 origin-left">
+                            <div class="blast prolonged">—</div>
+                            <div class="blast short">•</div>
+                            <div class="blast short">•</div>
+                        </div>
+                        <span class="text-xs text-amber-400">Paragraph (c)</span>
+                    </div>
+
+                    <div class="glass-card vessel-card group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-lg">Towing Operations</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3">Towing vessel & towed vessel</p>
+                        <div class="signal-pattern scale-75 origin-left">
+                            <div class="blast prolonged">—</div>
+                            <div class="blast short">•</div>
+                            <div class="blast short">•</div>
+                            <div class="blast short">•</div>
+                        </div>
+                        <span class="text-xs text-amber-400">Paragraph (e)</span>
+                    </div>
+
+                    <div class="glass-card vessel-card group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-lg">Anchored Vessels</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3">Bell & gong signals</p>
+                        <div class="flex items-center gap-2 text-2xl">
+                            <span class="text-teal-400">🔔</span>
+                            <span class="text-gray-500">+</span>
+                            <span class="text-teal-400">⚫</span>
+                        </div>
+                        <span class="text-xs text-amber-400">Paragraph (g)</span>
+                    </div>
+
+                    <div class="glass-card vessel-card group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-lg">Aground</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3">Distress signals</p>
+                        <div class="flex items-center gap-2 text-2xl">
+                            <span class="text-red-400">🔔</span>
+                            <span class="text-red-400">⚡</span>
+                            <span class="text-red-400">🔔</span>
+                        </div>
+                        <span class="text-xs text-amber-400">Paragraph (h)</span>
+                    </div>
+
+                    <div class="glass-card vessel-card group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-gray-500/20 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-lg">Small Vessels</h3>
+                        </div>
+                        <p class="text-sm text-gray-400 mb-3">&lt; 20m & &lt; 12m exemptions</p>
+                        <div class="text-sm text-gray-500 italic">
+                            Alternative efficient sound
+                        </div>
+                        <span class="text-xs text-amber-400">Paragraphs (i) & (j)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Rule 35(a) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="3">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(a)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Power-Driven Vessel Making Way</h2>
+                            <p class="text-gray-400">Through the water, underway</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card critical-info mb-8">
+                        <div class="signal-pattern justify-center py-8">
+                            <div class="blast prolonged text-2xl">— PROLONGED —</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-amber-400 mb-2">One Prolonged Blast</p>
+                            <p class="text-gray-400">Duration: 4-6 seconds</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass-card">
+                            <h4 class="font-bold text-teal-400 mb-2">Timing</h4>
+                            <p class="text-sm text-gray-300">Intervals of <span class="text-amber-400 font-bold">not more than 2 minutes</span></p>
+                        </div>
+                        <div class="glass-card">
+                            <h4 class="font-bold text-teal-400 mb-2">Condition</h4>
+                            <p class="text-sm text-gray-300">Making way through the water (positive speed)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Rule 35(b) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="4">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(b)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Power-Driven Vessel Stopped</h2>
+                            <p class="text-gray-400">Underway but making no way through the water</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card critical-info mb-8">
+                        <div class="signal-pattern justify-center py-8">
+                            <div class="blast prolonged text-xl">— PROLONGED —</div>
+                            <div class="blast interval text-gray-500">2s</div>
+                            <div class="blast prolonged text-xl">— PROLONGED —</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-amber-400 mb-2">Two Prolonged Blasts</p>
+                            <p class="text-gray-400">Interval of about 2 seconds between them</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="glass-card">
+                            <h4 class="font-bold text-teal-400 mb-2">Key Distinction</h4>
+                            <p class="text-sm text-gray-300">Vessel has headway but no speed through water (e.g., current, tide)</p>
+                        </div>
+                        <div class="glass-card">
+                            <h4 class="font-bold text-teal-400 mb-2">Timing</h4>
+                            <p class="text-sm text-gray-300">Same interval: <span class="text-amber-400 font-bold">≤2 minutes</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Rule 35(c) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="5">
+                <div class="max-w-5xl w-full">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(c)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Special Vessel Categories</h2>
+                            <p class="text-gray-400">Instead of signals in paragraphs (a) or (b)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card critical-info mb-6 p-8">
+                        <div class="signal-pattern justify-center mb-4">
+                            <div class="blast prolonged text-xl">— PROLONGED —</div>
+                            <div class="blast short">SHORT</div>
+                            <div class="blast short">SHORT</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-amber-400 mb-2">— • •</p>
+                            <p class="text-lg text-gray-300">One Prolonged followed by Two Short blasts</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                        <div class="glass-card text-center p-4">
+                            <div class="text-3xl mb-2">⚓</div>
+                            <p class="font-bold text-sm">Not Under Command</p>
+                            <p class="text-xs text-gray-400">(NUC)</p>
+                        </div>
+                        <div class="glass-card text-center p-4">
+                            <div class="text-3xl mb-2">⚠️</div>
+                            <p class="font-bold text-sm">Restricted Ability to Manoeuvre</p>
+                            <p class="text-xs text-gray-400">(RAM)</p>
+                        </div>
+                        <div class="glass-card text-center p-4">
+                            <div class="text-3xl mb-2">📏</div>
+                            <p class="font-bold text-sm">Constrained by Draught</p>
+                            <p class="text-xs text-gray-400">(CBD)</p>
+                        </div>
+                        <div class="glass-card text-center p-4">
+                            <div class="text-3xl mb-2">⛵</div>
+                            <p class="font-bold text-sm">Sailing Vessel</p>
+                        </div>
+                        <div class="glass-card text-center p-4">
+                            <div class="text-3xl mb-2">🎣</div>
+                            <p class="font-bold text-sm">Vessel Engaged in Fishing</p>
+                        </div>
+                        <div class="glass-card text-center p-4">
+                            <div class="text-3xl mb-2">🔗</div>
+                            <p class="font-bold text-sm">Towing/Pushing</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card bg-amber-500/10 border-amber-500/30">
+                        <p class="text-center text-amber-200">
+                            <span class="font-bold">Critical:</span> These vessels use this signal INSTEAD of (a) or (b), not in addition to.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Rule 35(d) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="6">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(d)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Fishing & RAM Vessels at Anchor</h2>
+                            <p class="text-gray-400">Special anchoring provisions</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="glass-card border-l-4 border-teal-500">
+                            <h3 class="font-bold text-xl mb-3 text-teal-400">Fishing Vessel at Anchor</h3>
+                            <p class="text-gray-300 mb-4">When engaged in fishing operations while anchored</p>
+                            <div class="signal-pattern justify-start">
+                                <div class="blast prolonged">—</div>
+                                <div class="blast short">•</div>
+                                <div class="blast short">•</div>
+                            </div>
+                            <p class="text-sm text-amber-400 mt-2">Use signal (c), NOT anchor signal (g)</p>
+                        </div>
+
+                        <div class="glass-card border-l-4 border-purple-500">
+                            <h3 class="font-bold text-xl mb-3 text-purple-400">RAM Vessel at Work</h3>
+                            <p class="text-gray-300 mb-4">When carrying out work at anchor (e.g., dredging, surveying)</p>
+                            <div class="signal-pattern justify-start">
+                                <div class="blast prolonged">—</div>
+                                <div class="blast short">•</div>
+                                <div class="blast short">•</div>
+                            </div>
+                            <p class="text-sm text-amber-400 mt-2">Use signal (c), NOT anchor signal (g)</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card bg-red-500/10 border-red-500/30">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-red-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <div>
+                                <h4 class="font-bold text-red-400 mb-1">Important Distinction</h4>
+                                <p class="text-sm text-gray-300">These vessels do NOT use the standard anchor bell signal while engaged in their special operations. They retain their "special status" signal even when anchored.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Rule 35(e) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="7">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(e)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Towed Vessels</h2>
+                            <p class="text-gray-400">Last vessel of the tow, if manned</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card critical-info mb-8">
+                        <div class="signal-pattern justify-center py-8">
+                            <div class="blast prolonged text-xl">— PROLONGED —</div>
+                            <div class="blast short">SHORT</div>
+                            <div class="blast short">SHORT</div>
+                            <div class="blast short">SHORT</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-amber-400 mb-2">— • • •</p>
+                            <p class="text-lg text-gray-300">Four blasts: One Prolonged followed by Three Short</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-card">
+                            <h4 class="font-bold text-teal-400 mb-2">Timing Requirement</h4>
+                            <p class="text-sm text-gray-300 mb-2">When practicable, immediately after towing vessel's signal</p>
+                            <div class="flex items-center gap-2 text-xs text-gray-400">
+                                <span>Towing: — • •</span>
+                                <span class="text-amber-400">→</span>
+                                <span>Towed: — • • •</span>
+                            </div>
+                        </div>
+                        <div class="glass-card">
+                            <h4 class="font-bold text-teal-400 mb-2">Applicability</h4>
+                            <ul class="text-sm text-gray-300 space-y-1 list-disc list-inside">
+                                <li>Only if towed vessel is <span class="text-amber-400">manned</span></li>
+                                <li>Last vessel in tow (if multiple)</li>
+                                <li>Intervals ≤ 2 minutes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Rule 35(f) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="8">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(f)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Composite Units</h2>
+                            <p class="text-gray-400">Rigidly connected pushing vessels</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card mb-8 p-8">
+                        <div class="flex items-center justify-center gap-8 mb-6">
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-blue-500/20 rounded-lg flex items-center justify-center mb-2 border-2 border-blue-400">
+                                    <span class="text-4xl">🚢</span>
+                                </div>
+                                <p class="text-sm font-bold">Pushing Vessel</p>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="h-1 w-16 bg-amber-400 mb-1"></div>
+                                <div class="text-amber-400 font-bold">RIGID</div>
+                                <div class="text-xs text-gray-400">Connection</div>
+                                <div class="h-1 w-16 bg-amber-400 mt-1"></div>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-blue-500/20 rounded-lg flex items-center justify-center mb-2 border-2 border-blue-400">
+                                    <span class="text-4xl">🚢</span>
+                                </div>
+                                <p class="text-sm font-bold">Vessel Pushed</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-white/5 rounded-lg">
+                            <p class="text-lg text-gray-300 mb-2">Regarded as:</p>
+                            <p class="text-2xl font-bold text-amber-400">Single Power-Driven Vessel</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card critical-info">
+                        <h4 class="font-bold text-center mb-4">Use Signals from Paragraph (a) or (b)</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center p-4 bg-black/20 rounded">
+                                <p class="text-sm text-gray-400 mb-2">If making way:</p>
+                                <div class="signal-pattern justify-center">
+                                    <div class="blast prolonged">—</div>
+                                </div>
+                            </div>
+                            <div class="text-center p-4 bg-black/20 rounded">
+                                <p class="text-sm text-gray-400 mb-2">If stopped:</p>
+                                <div class="signal-pattern justify-center">
+                                    <div class="blast prolonged">—</div>
+                                    <div class="blast interval">2s</div>
+                                    <div class="blast prolonged">—</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Rule 35(g) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="9">
+                <div class="max-w-5xl w-full">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(g)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Vessels at Anchor</h2>
+                            <p class="text-gray-400">Bell and gong signals</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="glass-card critical-info">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-4xl">🔔</span>
+                                <h3 class="text-xl font-bold">All Vessels at Anchor</h3>
+                            </div>
+                            <p class="text-gray-300 mb-4">Ring bell rapidly for about 5 seconds</p>
+                            <div class="flex items-center gap-2 text-sm text-gray-400">
+                                <span class="text-amber-400 font-bold">Interval:</span>
+                                <span>Not more than 1 minute</span>
+                            </div>
+                        </div>
+
+                        <div class="glass-card border-2 border-amber-500/30">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="text-4xl">🔔⚫</span>
+                                <h3 class="text-xl font-bold text-amber-400">Vessels ≥ 100m</h3>
+                            </div>
+                            <ul class="text-sm text-gray-300 space-y-2">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">1.</span>
+                                    <span>Bell in <span class="text-amber-400">forepart</span> (5 sec)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">2.</span>
+                                    <span>Immediately after:</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-teal-400">3.</span>
+                                    <span>Gong in <span class="text-amber-400">after part</span> (5 sec)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="glass-card bg-teal-500/10 border-teal-500/30 mb-6">
+                        <h4 class="font-bold text-teal-400 mb-3 text-center">Optional Warning Signal</h4>
+                        <div class="flex items-center justify-center gap-4">
+                            <div class="blast short">SHORT</div>
+                            <div class="blast prolonged">PROLONGED</div>
+                            <div class="blast short">SHORT</div>
+                        </div>
+                        <p class="text-center text-sm text-gray-300 mt-3">
+                            • — • (One short, one prolonged, one short)<br>
+                            <span class="text-xs text-gray-400">To warn approaching vessels of position and collision possibility</span>
+                        </p>
+                    </div>
+
+                    <div class="text-center text-xs text-gray-500">
+                        <span class="text-amber-400">Note:</span> Rapid ringing = continuous ringing, not struck with separate strokes
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Rule 35(h) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="10">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-red-500/30">(h)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold text-red-400">Vessel Aground</h2>
+                            <p class="text-gray-400">Additional distress signaling</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card border-red-500/30 bg-red-500/5 mb-8">
+                        <h3 class="font-bold text-center mb-6 text-lg">Required Signal Sequence</h3>
+                        
+                        <div class="flex flex-col items-center gap-4 mb-6">
+                            <div class="flex items-center gap-4 w-full justify-center">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center border-2 border-red-400 mb-2">
+                                        <span class="text-2xl">⚡</span>
+                                    </div>
+                                    <p class="text-xs">3 strokes</p>
+                                </div>
+                                <div class="h-1 w-12 bg-gray-600"></div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 rounded-full bg-amber-500/20 flex items-center justify-center border-2 border-amber-400 mb-2">
+                                        <span class="text-2xl">🔔</span>
+                                    </div>
+                                    <p class="text-xs">Rapid 5s</p>
+                                </div>
+                                <div class="h-1 w-12 bg-gray-600"></div>
+                                <div class="text-center">
+                                    <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center border-2 border-red-400 mb-2">
+                                        <span class="text-2xl">⚡</span>
+                                    </div>
+                                    <p class="text-xs">3 strokes</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 text-center text-sm">
+                            <div class="p-3 bg-black/20 rounded">
+                                <p class="text-red-400 font-bold">Before</p>
+                                <p class="text-gray-400">3 distinct bell strokes</p>
+                            </div>
+                            <div class="p-3 bg-black/20 rounded">
+                                <p class="text-amber-400 font-bold">During</p>
+                                <p class="text-gray-400">Anchor bell signal (g)</p>
+                            </div>
+                            <div class="p-3 bg-black/20 rounded">
+                                <p class="text-red-400 font-bold">After</p>
+                                <p class="text-gray-400">3 distinct bell strokes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h4 class="font-bold text-teal-400 mb-2">Additional Option</h4>
+                        <p class="text-sm text-gray-300">May also sound appropriate <span class="text-amber-400">whistle signal</span> to indicate distress</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: Rule 35(i) & (j) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="11">
+                <div class="max-w-5xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-5xl font-bold text-gray-500/30">(i) & (j)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Small Vessel Exemptions</h2>
+                            <p class="text-gray-400">Length-based exceptions</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div class="glass-card border-l-4 border-yellow-500">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold">12m ≤ Length < 20m</h3>
+                                <span class="text-4xl">🚤</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">Not obliged to give bell signals from (g) and (h)</p>
+                            <div class="bg-yellow-500/10 p-4 rounded border border-yellow-500/30">
+                                <p class="text-sm text-yellow-200">
+                                    <span class="font-bold">Alternative:</span> Must make some other efficient sound signal at intervals of not more than 2 minutes
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card border-l-4 border-gray-500">
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="text-xl font-bold text-gray-400">Length < 12m</h3>
+                                <span class="text-4xl">🛥️</span>
+                            </div>
+                            <p class="text-gray-300 mb-4">Not obliged to give any above-mentioned signals</p>
+                            <div class="bg-gray-500/10 p-4 rounded border border-gray-500/30">
+                                <p class="text-sm text-gray-300">
+                                    <span class="font-bold text-gray-400">Alternative:</span> Shall make some other efficient sound signal at intervals of not more than 2 minutes
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card bg-teal-500/10 border-teal-500/30">
+                        <h4 class="font-bold text-teal-400 mb-3 text-center">Key Principle</h4>
+                        <p class="text-center text-gray-300">
+                            "Efficient sound signal" = any sound that can be heard by approaching vessels<br>
+                            <span class="text-sm text-gray-400">(e.g., horn, whistle, air drum, efficient sound-producing device)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 12: Rule 35(k) -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="12">
+                <div class="max-w-4xl w-full">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="orbitron text-6xl font-bold text-amber-500/30">(k)</span>
+                        <div>
+                            <h2 class="text-3xl font-bold">Pilot Vessels</h2>
+                            <p class="text-gray-400">Identity signal on pilotage duty</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card critical-info mb-8">
+                        <div class="signal-pattern justify-center py-8">
+                            <div class="blast short">•</div>
+                            <div class="blast short">•</div>
+                            <div class="blast short">•</div>
+                            <div class="blast short">•</div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-amber-400 mb-2">• • • •</p>
+                            <p class="text-lg text-gray-300">Four Short Blasts</p>
+                            <p class="text-sm text-gray-400 mt-2">Identity signal indicating "I am a pilot vessel"</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass-card text-center">
+                            <h4 class="font-bold text-teal-400 mb-2">When to Sound</h4>
+                            <p class="text-sm text-gray-300">When engaged on pilotage duty</p>
+                        </div>
+                        <div class="glass-card text-center">
+                            <h4 class="font-bold text-teal-400 mb-2">In Addition To</h4>
+                            <p class="text-sm text-gray-300">Signals from (a), (b), or (g) as applicable</p>
+                        </div>
+                        <div class="glass-card text-center">
+                            <h4 class="font-bold text-teal-400 mb-2">Purpose</h4>
+                            <p class="text-sm text-gray-300">Identification, not maneuvering signal</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 text-center text-sm text-gray-500">
+                        <span class="text-amber-400">Note:</span> This is the only "additional" signal in Rule 35 that supplements rather than replaces standard signals
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 13: Summary -->
+            <div class="slide h-full flex-col items-center justify-center p-12" data-slide="13">
+                <div class="max-w-6xl w-full">
+                    <h2 class="orbitron text-4xl font-bold mb-8 text-center">Quick Reference Summary</h2>
+                    
+                    <div class="overflow-hidden rounded-lg border border-white/10">
+                        <table class="w-full text-sm">
+                            <thead class="bg-amber-500/20 text-amber-400">
+                                <tr>
+                                    <th class="p-4 text-left">Vessel Type</th>
+                                    <th class="p-4 text-center">Signal Pattern</th>
+                                    <th class="p-4 text-center">Interval</th>
+                                    <th class="p-4 text-center">Rule</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10">
+                                <tr class="hover:bg-white/5">
+                                    <td class="p-4">Power-driven (making way)</td>
+                                    <td class="p-4 text-center font-mono text-amber-400">—</td>
+                                    <td class="p-4 text-center">≤ 2 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(a)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5">
+                                    <td class="p-4">Power-driven (stopped)</td>
+                                    <td class="p-4 text-center font-mono text-amber-400">— —</td>
+                                    <td class="p-4 text-center">≤ 2 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(b)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 bg-blue-500/5">
+                                    <td class="p-4">NUC, RAM, CBD, Sailing, Fishing, Towing</td>
+                                    <td class="p-4 text-center font-mono text-teal-400">— • •</td>
+                                    <td class="p-4 text-center">≤ 2 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(c)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5">
+                                    <td class="p-4">Fishing/RAM at anchor (working)</td>
+                                    <td class="p-4 text-center font-mono text-teal-400">— • •</td>
+                                    <td class="p-4 text-center">≤ 2 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(d)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5">
+                                    <td class="p-4">Towed vessel (last, manned)</td>
+                                    <td class="p-4 text-center font-mono text-orange-400">— • • •</td>
+                                    <td class="p-4 text-center">≤ 2 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(e)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5">
+                                    <td class="p-4">At anchor (bell)</td>
+                                    <td class="p-4 text-center">🔔 5s rapid</td>
+                                    <td class="p-4 text-center">≤ 1 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(g)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5">
+                                    <td class="p-4">At anchor (≥100m, +gong)</td>
+                                    <td class="p-4 text-center">🔔 5s → ⚫ 5s</td>
+                                    <td class="p-4 text-center">≤ 1 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(g)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 bg-red-500/5">
+                                    <td class="p-4">Aground</td>
+                                    <td class="p-4 text-center">⚡ + 🔔 + ⚡</td>
+                                    <td class="p-4 text-center">≤ 1 min</td>
+                                    <td class="p-4 text-center text-gray-400">35(h)</td>
+                                </tr>
+                                <tr class="hover:bg-white/5 bg-purple-500/5">
+                                    <td class="p-4">Pilot vessel (identity)</td>
+                                    <td class="p-4 text-center font-mono text-purple-400">• • • •</td>
+                                    <td class="p-4 text-center">Additional</td>
+                                    <td class="p-4 text-center text-gray-400">35(k)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <p class="text-gray-400 text-sm">
+                            <span class="text-amber-400 font-bold">—</span> = Prolonged (4-6s) | 
+                            <span class="text-teal-400 font-bold">•</span> = Short (~1s) | 
+                            <span class="text-gray-500">Interval between signals ≈ 2s unless specified</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Navigation -->
+        <footer class="p-6 bg-black/40 backdrop-blur-md border-t border-white/10">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <button onclick="changeSlide(-1)" class="flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 transition-all disabled:opacity-30 disabled:cursor-not-allowed" id="prevBtn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Previous</span>
+                </button>
+
+                <div class="flex gap-3" id="navDots">
+                    <!-- Dots generated by JS -->
+                </div>
+
+                <button onclick="changeSlide(1)" class="flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-black font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed" id="nextBtn">
+                    <span>Next</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar" style="width: 7.7%"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 13;
+
+        // Initialize navigation dots
+        const dotsContainer = document.getElementById('navDots');
+        for (let i = 1; i <= totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = `nav-dot ${i === 1 ? 'active' : ''}`;
+            dot.onclick = () => goToSlide(i);
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateSlide() {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Show current slide
+            const activeSlide = document.querySelector(`[data-slide="${currentSlide}"]`);
+            if (activeSlide) {
+                activeSlide.classList.add('active');
+            }
+
+            // Update dots
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index + 1 === currentSlide);
+            });
+
+            // Update counter
+            document.getElementById('slide-counter').textContent = `${currentSlide}/${totalSlides}`;
+            
+            // Update progress bar
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            // Update button appearance
+            if (currentSlide === totalSlides) {
+                document.getElementById('nextBtn').innerHTML = '<span>Finish</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+            } else {
+                document.getElementById('nextBtn').innerHTML = '<span>Next</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>';
+            }
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 1 && newSlide <= totalSlides) {
+                currentSlide = newSlide;
+                updateSlide();
+            }
+        }
+
+        function goToSlide(slideNum) {
+            currentSlide = slideNum;
+            updateSlide();
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') changeSlide(1);
+            if (e.key === 'Home') goToSlide(1);
+            if (e.key === 'End') goToSlide(totalSlides);
+        });
+
+        // Touch support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) changeSlide(1);
+            if (touchEndX > touchStartX + 50) changeSlide(-1);
+        }
+
+        // Initialize
+        updateSlide();
+    </script>
+</body>
+</html>
